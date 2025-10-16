@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🧠 AI Text Reconstruction Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-brain"></i>
+          <span>AI Text Reconstruction Lab</span>
+        </div>
+        <div class="status-indicator">
+          <div class="status-dot"></div>
+          <span>System Online</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Input Section -->
+        <section class="input-section">
+          <div class="section-header">
+            <h2><i class="fas fa-microscope"></i> Fragment Analysis</h2>
+            <p>Enter your fragmented text for advanced AI reconstruction</p>
+          </div>
+          
+          <div class="input-container">
+            <div class="input-wrapper">
+              <textarea
+                id="inputFragment"
+                placeholder="Paste your fragmented text here... The AI will analyze and reconstruct it using advanced web scraping and multi-source intelligence."
+                rows="6"
+              ></textarea>
+              <div class="input-overlay">
+                <i class="fas fa-edit"></i>
+              </div>
+            </div>
+            
+            <div class="controls">
+              <button id="reconstructBtn" class="primary-btn">
+                <span class="btn-content">
+                  <i class="fas fa-rocket"></i>
+                  <span>Launch Analysis</span>
+                </span>
+                <div class="btn-shine"></div>
+              </button>
+              
+              <div class="advanced-options">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="deepAnalysis" checked>
+                  <span class="checkmark"></span>
+                  Deep Analysis Mode
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" id="includeImages" checked>
+                  <span class="checkmark"></span>
+                  Include Visual Context
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" id="streamingMode" checked>
+                  <span class="checkmark"></span>
+                  Real-time Streaming
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading" class="loading-section hidden">
+          <div class="loading-container">
+            <div class="neural-network">
+              <div class="node"></div>
+              <div class="node"></div>
+              <div class="node"></div>
+              <div class="node"></div>
+              <div class="node"></div>
+              <div class="node"></div>
+            </div>
+            <div class="loading-text">
+              <h3>🧠 AI Neural Networks Processing</h3>
+              <p id="loadingStatus">Initializing advanced analysis...</p>
+              <div class="progress-bar">
+                <div class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Real-time Streaming Section -->
+        <section id="streaming" class="streaming-section hidden">
+          <div class="streaming-container">
+            <div class="streaming-header">
+              <h3><i class="fas fa-satellite-dish"></i> Real-time Intelligence Stream</h3>
+              <div class="stream-status">
+                <div class="stream-indicator"></div>
+                <span>LIVE</span>
+              </div>
+            </div>
+            <div class="stream-content">
+              <div class="stream-log" id="streamLog"></div>
+              <div class="stream-sources" id="streamSources"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="report" class="results-section hidden">
+          <div class="results-header">
+            <h2><i class="fas fa-chart-line"></i> Analysis Report</h2>
+            <div class="report-meta">
+              <span class="timestamp" id="reportTimestamp"></span>
+              <span class="confidence" id="reportConfidence"></span>
+              <span class="processing-time" id="processingTime"></span>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <!-- Original Fragment -->
+            <div class="result-card original">
+              <div class="card-header">
+                <i class="fas fa-puzzle-piece"></i>
+                <h3>Original Fragment</h3>
+                <div class="card-stats">
+                  <span class="stat-item" id="originalLength"></span>
+                  <span class="stat-item" id="originalWords"></span>
+                </div>
+              </div>
+              <div class="card-content" id="original"></div>
+            </div>
+
+            <!-- AI Analysis -->
+            <div class="result-card analysis">
+              <div class="card-header">
+                <i class="fas fa-brain"></i>
+                <h3>AI Analysis & Reconstruction</h3>
+                <div class="confidence-meter">
+                  <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill"></div>
+                  </div>
+                  <span class="confidence-text" id="confidenceText">85%</span>
+                </div>
+              </div>
+              <div class="card-content" id="analysis"></div>
+            </div>
+
+            <!-- Sources -->
+            <div class="result-card sources">
+              <div class="card-header">
+                <i class="fas fa-database"></i>
+                <h3>Intelligence Sources</h3>
+                <span class="source-count" id="sourceCount"></span>
+              </div>
+              <div class="card-content" id="sources"></div>
+            </div>
+
+            <!-- Insights -->
+            <div class="result-card insights">
+              <div class="card-header">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Key Insights</h3>
+              </div>
+              <div class="card-content" id="insights"></div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="result-card analytics">
+              <div class="card-header">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Analysis Analytics</h3>
+              </div>
+              <div class="card-content" id="analytics"></div>
+            </div>
+
+            <!-- Related Topics -->
+            <div class="result-card related">
+              <div class="card-header">
+                <i class="fas fa-link"></i>
+                <h3>Related Topics</h3>
+              </div>
+              <div class="card-content" id="related"></div>
+            </div>
+
+            <!-- Source Monitoring Dashboard -->
+            <div class="result-card monitoring">
+              <div class="card-header">
+                <i class="fas fa-radar"></i>
+                <h3>Source Monitoring</h3>
+                <div class="live-indicator">
+                  <div class="pulse-dot"></div>
+                  <span>LIVE</span>
+                </div>
+              </div>
+              <div class="card-content" id="monitoring"></div>
+            </div>
+
+            <!-- Advanced Context Analysis -->
+            <div class="result-card context">
+              <div class="card-header">
+                <i class="fas fa-microscope"></i>
+                <h3>Context Analysis</h3>
+              </div>
+              <div class="card-content" id="context"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <p>&copy; a project done by nikitha and team.</p>
+          <div class="tech-stack">
+            <span>Gemini 2.0 Flash</span>
+            <span>•</span>
+            <span>Puppeteer</span>
+            <span>•</span>
+            <span>Multi-Source Intelligence</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+  </body>
+</html>
